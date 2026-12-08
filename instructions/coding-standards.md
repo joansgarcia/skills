@@ -4,7 +4,21 @@ The rules a human or an agent holds in their head while writing and reviewing
 code here. Each rule's essence is here; the longer reasoning lives in the doc it
 links.
 
-### Code Organization
+## Core Principles
+
+### KISS (Keep It Simple)
+
+- Prefer the simplest solution that actually works
+- Avoid premature optimization
+- Optimize for clarity over cleverness
+
+### DRY (Don't Repeat Yourself)
+
+- Extract repeated logic into shared functions or utilities
+- Avoid copy-paste implementation drift
+- Introduce abstractions when repetition is real, not speculative
+
+## Code Organization
 
 - **Single responsibility**: Each source file should have a clear, focused scope/purpose
 - **Split large files**: Break files when they become large or handle too many concerns
