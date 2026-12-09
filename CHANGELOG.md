@@ -1,5 +1,11 @@
 # @joansebgarcia/skills
 
+## 1.2.0
+
+### Minor Changes
+
+- [#15](https://github.com/joansgarcia/skills/pull/15) [`9a6f2c6`](https://github.com/joansgarcia/skills/commit/9a6f2c65995455caaa440d8123a75bf2dcb2d8f5) Thanks [@joansgarcia](https://github.com/joansgarcia)! - Add the `ask` skill: explains complex topics and answers technical or professional questions with an everyday analogy, no jargon, and a three-sentence summary. Invoke it with `/ask`.
+
 ## 1.1.0
 
 ### Minor Changes
