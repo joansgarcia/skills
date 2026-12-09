@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ask"
+  short_description: "Explain complex topics and answer technical or professional questions."
+policy:
+  allow_implicit_invocation: false
