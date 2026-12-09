@@ -3,7 +3,7 @@
   "baseBranch": "main",
   "access": "restricted",
   "format": "auto",
-  "changelog": ["@changesets/changelog-github", { "repo": "joansebgarcia/skills" }],
+  "changelog": ["@changesets/changelog-github", { "repo": "joansgarcia/skills" }],
   "commit": false,
   "ignore": [],
   "fixed": [],
