@@ -4,15 +4,15 @@
   "private": true,
   "description": "My Agents Skills. Straight from my .agents directory.",
   "keywords": [],
-  "homepage": "https://github.com/joansebgarcia/skills#readme",
+  "homepage": "https://github.com/joansgarcia/skills#readme",
   "bugs": {
-    "url": "https://github.com/joansebgarcia/skills/issues"
+    "url": "https://github.com/joansgarcia/skills/issues"
   },
   "license": "ISC",
   "author": "",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/joansebgarcia/skills.git"
+    "url": "git+https://github.com/joansgarcia/skills.git"
   },
   "type": "module",
   "scripts": {
