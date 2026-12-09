@@ -7,5 +7,9 @@ A collection of custom skills for AI agents, designed to improve workflows, arch
 You can install these skills directly from this repository using the `skills` CLI.
 
 ```bash
-npx skills add https://github.com/joansebgarcia/skills
+npx skills add https://github.com/joansgarcia/skills
 ```
+
+## Resources
+
+A curated, categorized list of design inspiration, components, open source portals, blogs and roadmaps lives in [`resources/`](./resources/README.md).
