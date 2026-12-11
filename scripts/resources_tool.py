@@ -199,7 +199,9 @@ def main():
     if args.cmd == "check":
         return check(args.online)
     if args.cmd == "add":
-        return add(args.category, args.subsection, args.url, args.name, args.description)
+        return add(
+            args.category, args.subsection, args.url, args.name, args.description
+        )
     return categories()
 
 

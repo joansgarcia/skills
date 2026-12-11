@@ -1,0 +1,30 @@
+[project]
+name = "skills"
+version = "1.2.0"
+description = "My Agents Skills. Straight from my .agents directory."
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = ["commitizen", "ruff"]
+
+# Formateador: Ruff con la configuración estándar (estilo Black).
+# También formatea los bloques de código Python dentro de Markdown.
+# https://docs.astral.sh/ruff/formatter/#markdown-code-formatting
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+# Versionado: Commitizen calcula el bump a partir de los Conventional Commits.
+# feat → minor, fix → patch, feat! o BREAKING CHANGE → major.
+[tool.commitizen]
+name = "cz_conventional_commits"
+version_provider = "pep621"
+tag_format = "v$version"
+update_changelog_on_bump = true
+changelog_incremental = true
