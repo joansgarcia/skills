@@ -1,5 +1,15 @@
 # skills
 
+## v1.4.0 (2026-12-11)
+
+### Feat
+
+- enhance release workflow to manage version bumps and GitHub releases (#19)
+
+### Fix
+
+- keep uv.lock version in sync on bump (#20)
+
 ## v1.3.0 (2026-12-11)
 
 ### Feat
