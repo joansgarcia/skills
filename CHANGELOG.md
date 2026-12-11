@@ -1,5 +1,13 @@
 # skills
 
+## v1.5.0 (2026-12-11)
+
+### Feat
+
+- rename instructions to rules
+- add CREDITS.md for acknowledgements
+- add /pr command to create pull requests (#22)
+
 ## v1.4.0 (2026-12-11)
 
 ### Feat
