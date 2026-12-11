@@ -13,3 +13,7 @@ npx skills add https://github.com/joansgarcia/skills
 ## Resources
 
 A curated, categorized list of design inspiration, components, open source portals, blogs and roadmaps lives in [`resources/`](./resources/README.md).
+
+## Credits
+
+This collection was inspired by the work of others in the community. See [`CREDITS.md`](./CREDITS.md) for the full list of acknowledgements.
