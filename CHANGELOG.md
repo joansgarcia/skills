@@ -1,5 +1,12 @@
 # skills
 
+## v1.3.0 (2026-12-11)
+
+### Feat
+
+- add kotlin instructions
+- add categorized resources from assets repo (#17)
+
 ## v1.2.0
 
 ### Minor Changes
