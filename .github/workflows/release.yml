@@ -1,5 +1,11 @@
 name: Release
 
+# En cada push a main:
+# - Si la versión de pyproject.toml todavía no tiene tag (se acaba de mergear el
+#   PR de release), crea el tag vX.Y.Z y su GitHub Release.
+# - Si no, abre o actualiza el PR "bump: version X → Y" con pyproject.toml y
+#   CHANGELOG.md, calculado por Commitizen a partir de los Conventional Commits.
+
 on:
   push:
     branches:
@@ -10,13 +16,15 @@ permissions: {}
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
 
+env:
+  RELEASE_BRANCH: release/next
+
 jobs:
-  bump:
-    # Evita que el commit "bump: ..." de Commitizen vuelva a disparar el release.
-    if: ${{ !startsWith(github.event.head_commit.message, 'bump:') }}
+  release:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -28,26 +36,53 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - id: bump
-        name: Bump version, update CHANGELOG.md and tag
+      - id: mode
+        name: Select mode
         run: |
-          old_sha="$(git rev-parse HEAD)"
-          # Código 21 = no hay commits que justifiquen un bump; no es un error.
-          uv run cz --no-raise 21 bump --yes --annotated-tag
-          if [ "$(git rev-parse HEAD)" = "$old_sha" ]; then
-            echo "bumped=false" >> "$GITHUB_OUTPUT"
-            exit 0
+          tag="$(uv run cz version -p --tag)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
+            echo "mode=pr" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=publish" >> "$GITHUB_OUTPUT"
           fi
-          git push --follow-tags
-          echo "bumped=true" >> "$GITHUB_OUTPUT"
-          echo "version=$(uv run cz version -p)" >> "$GITHUB_OUTPUT"
-          echo "tag=$(uv run cz version -p --tag)" >> "$GITHUB_OUTPUT"
-      - name: Create GitHub Release
-        if: steps.bump.outputs.bumped == 'true'
+
+      - name: Create tag and GitHub Release
+        if: steps.mode.outputs.mode == 'publish'
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.bump.outputs.version }}
-          TAG: ${{ steps.bump.outputs.tag }}
+          TAG: ${{ steps.mode.outputs.tag }}
         run: |
-          uv run cz changelog --dry-run "$VERSION" > .release-notes.md
-          gh release create "$TAG" --title "$TAG" --notes-file .release-notes.md
+          # Notas = la sección "## <tag>" de CHANGELOG.md, sin el encabezado.
+          awk -v tag="$TAG" '
+            $0 ~ "^## " tag "( |$)" { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > .release-notes.md
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --notes-file .release-notes.md
+
+      - name: Open or update the release PR
+        if: steps.mode.outputs.mode == 'pr'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          old_version="$(uv run cz version -p)"
+          # Código 21 = no hay commits que justifiquen un bump; no es un error.
+          uv run cz --no-raise 21 bump --files-only --yes
+          if git diff --quiet; then
+            echo "No bump-eligible commits since v${old_version}."
+            exit 0
+          fi
+          new_version="$(uv run cz version -p)"
+          title="bump: version ${old_version} → ${new_version}"
+
+          git switch -C "$RELEASE_BRANCH"
+          git commit -am "$title"
+          git push --force origin "$RELEASE_BRANCH"
+
+          body="Merging this PR creates the \`v${new_version}\` tag and its GitHub Release."
+          if [ "$(gh pr view "$RELEASE_BRANCH" --json state -q .state 2>/dev/null)" = "OPEN" ]; then
+            gh pr edit "$RELEASE_BRANCH" --title "$title" --body "$body"
+          else
+            gh pr create --base main --head "$RELEASE_BRANCH" --title "$title" --body "$body"
+          fi
