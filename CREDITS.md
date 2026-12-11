@@ -1,6 +1,6 @@
 # Credits
 
-This repository would not exist in its current form without the work that others have generously shared with the community. Many of the skills, commands and instructions found here were inspired by their ideas, then adapted and rebuilt to fit my own preferences and workflows.
+This repository would not exist in its current form without the work that others have generously shared with the community. Many of the skills, commands and rules found here were inspired by their ideas, then adapted and rebuilt to fit my own preferences and workflows.
 
 I am sincerely grateful to every person listed below for openly sharing their knowledge and contributing to make agent-driven AI development better for everyone.
 
