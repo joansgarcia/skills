@@ -1,5 +1,11 @@
 # skills
 
+## v1.6.0 (2026-12-12)
+
+### Feat
+
+- add custom grilling skill (#24)
+
 ## v1.5.0 (2026-12-11)
 
 ### Feat
