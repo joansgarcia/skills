@@ -1,0 +1,5 @@
+interface:
+  display_name: "Code Review"
+  short_description: "Review a set of changes for standards, spec and bugs, in one list ranked by severity."
+policy:
+  allow_implicit_invocation: true
