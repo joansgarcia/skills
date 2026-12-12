@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement"
+  short_description: "Implement a ticket, spec, plan or described task in code, test-first and reviewed."
+policy:
+  allow_implicit_invocation: false

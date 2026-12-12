@@ -14,6 +14,7 @@ I am sincerely grateful to every person listed below for openly sharing their kn
 | Superpowers | Jesse Vincent | [github.com/obra/superpowers](https://github.com/obra/superpowers) |
 | Spec Kit | GitHub | [github.com/github/spec-kit](https://github.com/github/spec-kit) |
 | OpenSpec | Fission AI | [github.com/Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) |
+| pstack | Lauren Tan | [github.com/cursor/plugins](https://github.com/cursor/plugins) |
 | HumanLayer | HumanLayer | [github.com/humanlayer/humanlayer](https://github.com/humanlayer/humanlayer) |
 | Post on X | @acee_ai | [x.com/acee_ai/status/2128921860859383822](https://x.com/acee_ai/status/2128921860859383822) |
 
