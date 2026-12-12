@@ -1,0 +1,5 @@
+interface:
+  display_name: "Writing Specs"
+  short_description: "Turn the current conversation into a specification and save it."
+policy:
+  allow_implicit_invocation: false

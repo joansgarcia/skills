@@ -13,6 +13,7 @@ I am sincerely grateful to every person listed below for openly sharing their kn
 | Skills | Anthony Fu | [github.com/antfu/skills](https://github.com/antfu/skills) |
 | Superpowers | Jesse Vincent | [github.com/obra/superpowers](https://github.com/obra/superpowers) |
 | Spec Kit | GitHub | [github.com/github/spec-kit](https://github.com/github/spec-kit) |
+| OpenSpec | Fission AI | [github.com/Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) |
 | HumanLayer | HumanLayer | [github.com/humanlayer/humanlayer](https://github.com/humanlayer/humanlayer) |
 | Post on X | @acee_ai | [x.com/acee_ai/status/2128921860859383822](https://x.com/acee_ai/status/2128921860859383822) |
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "To Tickets"
+  short_description: "Break a plan, spec, or conversation into a set of tickets: tracer-bullet vertical slices, each declaring the tickets that block it."
+policy:
+  allow_implicit_invocation: false
