@@ -2,7 +2,7 @@
 name: grilling
 description: Interview the user methodically about a plan, decision, or idea until reaching a shared understanding, using the agent's interactive question tool (not plain text). Use when the user wants to stress-test their thinking, clarify requirements, or uses any 'grill' trigger phrases.
 metadata:
-  author: Johan Sebastian Castro Garcia
+  author: Joan Sebastian Castro Garcia
   version: "2026.12.11"
   adapted_from:
     - https://github.com/antfu/skills (antfu-query, Anthony Fu)
