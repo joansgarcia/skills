@@ -1,0 +1,5 @@
+interface:
+  display_name: "Writing Plans"
+  short_description: "Turn the idea in the conversation into a technical plan that a fresh agent can build from."
+policy:
+  allow_implicit_invocation: false
