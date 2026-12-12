@@ -1,15 +1,10 @@
 name: Release
 
-# En cada push a main:
-# - Si la versión de pyproject.toml todavía no tiene tag (se acaba de mergear el
-#   PR de release), crea el tag vX.Y.Z y su GitHub Release.
-# - Si no, abre o actualiza el PR "bump: version X → Y" con pyproject.toml y
-#   CHANGELOG.md, calculado por Commitizen a partir de los Conventional Commits.
-
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions: {}
 
@@ -21,6 +16,7 @@ env:
 
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -38,13 +34,21 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - id: mode
         name: Select mode
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           tag="$(uv run cz version -p --tag)"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          if git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
+          if ! git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
+            echo "mode=publish" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          open_prs="$(gh pr list --head "$RELEASE_BRANCH" --base main --state open --json number -q length)"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ "$open_prs" -gt 0 ]; then
             echo "mode=pr" >> "$GITHUB_OUTPUT"
           else
-            echo "mode=publish" >> "$GITHUB_OUTPUT"
+            echo "mode=none" >> "$GITHUB_OUTPUT"
+            echo "No release requested."
           fi
 
       - name: Create tag and GitHub Release
