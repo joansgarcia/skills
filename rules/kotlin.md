@@ -1,3 +1,9 @@
+---
+paths:
+  - "**/*.kt"
+  - "**/*.kts"
+---
+
 **Kotlin's type system**: Distinguishes nullable and non-nullable types. Leverage it fully.
 A single `any`, nullish leak, or unbounded promise can crash in production what the compiler swore would work.
 

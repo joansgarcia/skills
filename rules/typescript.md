@@ -1,3 +1,11 @@
+---
+paths:
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.js"
+  - "**/*.jsx"
+---
+
 A single `any` or unbounded promise can crash in production what the compiler swore would work.
 
 * **Use `satisfies` to preserve intent**: Validates an expression's type without widening it or losing exact literal inference.
