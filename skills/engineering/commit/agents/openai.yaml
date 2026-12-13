@@ -1,0 +1,5 @@
+interface:
+  display_name: "Commit"
+  short_description: "Commit the current changes as logical commits in the repository's own style."
+policy:
+  allow_implicit_invocation: true
