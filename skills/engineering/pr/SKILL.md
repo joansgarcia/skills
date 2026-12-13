@@ -1,6 +1,10 @@
 ---
-description: "Create a PR from current branch with unpushed commits — detects provider, discovers templates, links tickets, pushes"
+name: pr
+description: "Use when opening a pull request."
 argument-hint: "[base-branch] [--draft] [--ticket <id>] [--provider <name>] (default: main)"
+metadata:
+  author: Joan Sebastian Castro Garcia
+  version: "2026.12.12"
 ---
 
 # Create Pull Request
@@ -37,7 +41,7 @@ git log origin/<base>..HEAD --oneline
 | Check | Condition | Action if Failed |
 |---|---|---|
 | Not on base branch | Current branch ≠ base | Stop: "Switch to a feature branch first." |
-| Clean working directory | No uncommitted changes | Warn: "You have uncommitted changes. Commit or stash first." |
+| Clean working directory | No uncommitted changes | Run the `commit` skill without flags, then re-check. Not installed → warn: "You have uncommitted changes. Commit or stash first." |
 | Has commits ahead | `git log origin/<base>..HEAD` not empty | Stop: "No commits ahead of `<base>`. Nothing to PR." |
 | No existing PR | Provider CLI finds no open PR for this branch | Stop: "PR already exists: <url>." |
 
