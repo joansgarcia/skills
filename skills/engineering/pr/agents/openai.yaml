@@ -1,0 +1,5 @@
+interface:
+  display_name: "PR"
+  short_description: "Create a PR from the current branch, with template and ticket linked."
+policy:
+  allow_implicit_invocation: true
