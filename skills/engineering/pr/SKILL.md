@@ -123,12 +123,16 @@ If rebase conflicts occur, stop and inform the user.
 
 ### Language
 
-Body text → user's language (configured, else conversation). Keep as-is: headings, title, code, paths, identifiers, watermark.
+- **Verbatim**: template headings, code, paths, identifiers, watermark.
+- **Title**: the language of the repo's commits.
+- **Text under headings**: the language collaborators write prose in, judged only by the descriptions and comments of recent PRs. Titles, commits and headings are no evidence: teams often keep those in English. No prose to judge → English.
+
+These rules override any configured response language, which covers only your messages to the user.
 
 ### Body
 
-- **With template**: fill every section from the commit/file analysis. Keep all sections — write "N/A" rather than removing them.
-- **Without template**:
+- **With template**: fill every section from the commit/file analysis; write "N/A" where nothing applies.
+- **Without template**: use this one, replacing only the `<...>` placeholders:
 
 ```markdown
 ## Summary
@@ -159,6 +163,8 @@ _Opened with the help of an agent._
 No other tool/model attribution or co-author trailer — this line replaces them.
 
 ### Create
+
+Before creating, compare the headings in the draft with those in the template: they must all match exactly. Reset any that have not met the standards.
 
 Create it with the provider CLI: title, base, body, draft if `--draft` was parsed, and the ticket link from Phase 2.
 
