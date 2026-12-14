@@ -1,6 +1,7 @@
 ---
 name: purge-comments
 description: "Spawn Comment Sicko and fix accepted findings. Use only when the user asks for it by name or asks to remove comments."
+disable-model-invocation: true
 argument-hint: "[path | repo] (default: this branch's diff)"
 metadata:
   author: Joan Sebastian Castro Garcia
