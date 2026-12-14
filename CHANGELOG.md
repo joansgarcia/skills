@@ -1,5 +1,24 @@
 # skills
 
+## v1.7.0 (2026-12-14)
+
+### Feat
+
+- add purge-comments skill (#34)
+- add paths to rules (#32)
+- add commit skill and turn pr command into a skill (#30)
+- add implement skill (#29)
+- add code review skill with detailed process and guidelines (#28)
+- add writing-specs skill and to-tickets (#27)
+- add writing-plans and research skills (#26)
+
+### Fix
+
+- **code-review**: refine description and clarify scope in review process (#33)
+- **pr**: improve language guidelines (#31)
+- **grilling**: correct author name
+- update release workflow to handle no release scenario
+
 ## v1.6.0 (2026-12-12)
 
 ### Feat
