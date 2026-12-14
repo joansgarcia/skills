@@ -1,0 +1,3 @@
+interface:
+  display_name: "Purge comments"
+  short_description: "Spawn Comment Sicko and fix accepted findings."
