@@ -14,7 +14,7 @@ metadata:
     - https://github.com/affaan-m/ECC/blob/main/commands/prp-implement.md (ECC, from PRPs by Wirasm)
 ---
 
-The plan already did the thinking. Execute it, and prove each step with a test you watched fail and then pass.
+The plan already did the thinking. Execute it, and prove each behaviour that matters with a test you watched fail and then pass.
 
 ## Arguments
 
@@ -59,6 +59,7 @@ On a branch that others merge into (`main` or the repo's equivalent), create one
 Take each phase or ticket in dependency order, without pausing between them:
 
 - Run the `tdd` skill at the agreed seams. If it is missing, write one failing test, then only enough code to pass it, and repeat.
+- Write a test only if it catches a bug that types, linting and other tests would miss. Test behavior through the public interface at the agreed seam: integration by default, unit only for logic complex enough to stand alone. A test that a behavior-preserving refactor would break is implementation-coupled; don't write it, and don't force hard-to-reach lines for coverage. A step with no behavior to prove needs no test.
 - Run typechecking and the affected tests regularly. If a validation fails, fix it before moving on.
 - With `--commit` or `--pr`, commit once it is green, staging only the files that are part of it.
 
