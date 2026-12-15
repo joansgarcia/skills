@@ -1,7 +1,7 @@
 ---
 name: pr
 description: "Use when opening a pull request."
-argument-hint: "[base-branch] [--draft] [--ticket <id>] [--provider <name>] (default: main)"
+argument-hint: "[base-branch] [--draft] [--ticket <id>] (default: main)"
 metadata:
   author: Joan Sebastian Castro Garcia
   version: "2026.12.12"
@@ -14,7 +14,6 @@ metadata:
 **Parse `$ARGUMENTS`**:
 - Extract any recognized flags (`--draft`)
 - Extract `--ticket <id>` flag (any ID format; provider decides how to link)
-- Extract `--provider <name>` flag (overrides auto-detection; for self-hosted / unrecognized hosts)
 - Treat remaining non-flag text as the base branch name
 - Default base branch to `main` if none specified
 
@@ -22,7 +21,7 @@ metadata:
 
 ## Phase 0 — DETECT PROVIDER
 
-1. `--provider` given → use it. Else infer from host of `git remote get-url origin`.
+1. Infer the provider from the host of `git remote get-url origin`.
 2. All provider ops (auth check, existing PR lookup, create, view, CI checks, open in browser, merge) → provider's official CLI, non-interactive. Verify CLI installed + authenticated before push.
 3. Provider unknown, no CLI, or CLI missing/unauthenticated → look for provider-related skills (project or installed), follow if found. Else ask user. No push until resolved.
 
@@ -41,7 +40,7 @@ git log origin/<base>..HEAD --oneline
 | Check | Condition | Action if Failed |
 |---|---|---|
 | Not on base branch | Current branch ≠ base | Stop: "Switch to a feature branch first." |
-| Clean working directory | No uncommitted changes | Run the `commit` skill without flags, then re-check. Not installed → warn: "You have uncommitted changes. Commit or stash first." |
+| Clean working directory | No uncommitted changes | Stop: "You have uncommitted changes. Commit or stash first, or tell me to run the `commit` skill." Run `commit` only after the user confirms. |
 | Has commits ahead | `git log origin/<base>..HEAD` not empty | Stop: "No commits ahead of `<base>`. Nothing to PR." |
 | No existing PR | Provider CLI finds no open PR for this branch | Stop: "PR already exists: <url>." |
 
@@ -108,7 +107,7 @@ Link: provider-native — CLI flag and/or closing keyword in body. Unsure → pr
 git push -u origin HEAD
 ```
 
-If push fails due to divergence:
+If push fails due to divergence, stop and explain that a rebase plus `--force-with-lease` push is needed (it rewrites the remote branch history). Run only after the user explicitly confirms:
 ```bash
 git fetch origin
 git rebase origin/<base>
@@ -120,14 +119,6 @@ If rebase conflicts occur, stop and inform the user.
 ---
 
 ## Phase 4 — CREATE
-
-### Language
-
-- **Verbatim**: template headings, code, paths, identifiers, watermark.
-- **Title**: the language of the repo's commits.
-- **Text under headings**: the language collaborators write prose in, judged only by the descriptions and comments of recent PRs. Titles, commits and headings are no evidence: teams often keep those in English. No prose to judge → English.
-
-These rules override any configured response language, which covers only your messages to the user.
 
 ### Body
 
@@ -199,7 +190,7 @@ Next steps:
 ## Edge Cases
 
 - **Unknown provider, CLI missing or not authenticated**: look for a related skill first, then ask the user (see Phase 0).
-- **Force push needed**: use `git push --force-with-lease`, never `--force`.
+- **Force push needed**: ask the user first; use `git push --force-with-lease`, never `--force`.
 - **Multiple templates**: list them and ask the user to choose.
 - **Large PR (>20 files)**: warn about size; suggest splitting if logically separable.
 - **Body exceeds provider limit**: shorten Changes first; keep watermark.
