@@ -132,20 +132,18 @@ These rules override any configured response language, which covers only your me
 ### Body
 
 - **With template**: fill every section from the commit/file analysis; write "N/A" where nothing applies.
-- **Without template**: use this one, replacing only the `<...>` placeholders:
+- **Without template**: use this one, replacing only the `<...>` placeholders. Repeat a bullet as needed, keep related changes together, and check only testing actually done:
 
 ```markdown
 ## Summary
-<1-2 sentences: what this PR does and why>
+<1-3 sentences: what this PR does and why>
 
 ## Changes
-<bulleted list grouped by area>
-
-## Files Changed
-<list of files with Added/Modified/Deleted>
+- **<bug | new | breaking | docs | perf | refactor>**: <what was added, modified, or removed>
 
 ## Testing
-<how it was tested, or "Needs testing">
+- [ ] <testing performed>
+- [ ] <new tests added, or "None">
 
 ## Related Tickets
 <ticket reference, or "None">
@@ -204,4 +202,4 @@ Next steps:
 - **Force push needed**: use `git push --force-with-lease`, never `--force`.
 - **Multiple templates**: list them and ask the user to choose.
 - **Large PR (>20 files)**: warn about size; suggest splitting if logically separable.
-- **Body exceeds provider limit**: shorten Files Changed/Changes first; keep watermark.
+- **Body exceeds provider limit**: shorten Changes first; keep watermark.
