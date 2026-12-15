@@ -9,13 +9,15 @@ Turn the idea discussed in this conversation into a plan that decides **how** it
 
 Write for an agent in a fresh session that never saw this conversation. It can read the code, but a decision missing from the plan is lost.
 
-The plan stops at the design: the decisions, the phases and the checks.
+The plan covers the design and the order of work: the decisions, the steps and the checks. It does not contain the code itself.
 
 ## Process
 
-**1. Ground the idea in the code**
+**1. Ground the idea**
 
-Explore the area the idea touches, using the project's glossary vocabulary and respecting its ADRs.
+Read any prior `research*.md`, `decision-*.md` and ADRs that exist. If there are none, plan from the conversation and say so in one line; do not stop.
+
+Then explore the area the idea touches in the code, using the project's glossary vocabulary and respecting its ADRs.
 
 Done when you can point to the `path:line` where each affected behaviour lives today, or have confirmed that it does not exist yet.
 
@@ -25,7 +27,7 @@ Fill the `<plan-template>` below. Omit a section that has nothing to say. Keep t
 
 Then reread the draft as the fresh agent and fix what fails:
 
-- Everything agreed in the conversation is covered by a decision or listed as out of scope.
+- Everything agreed in the conversation is covered by a decision or listed as a non-goal.
 - Every line decides something. "Handle errors properly" becomes which error and what happens.
 - Each module, entity and term keeps one name throughout.
 - No decision rests on a **gap**.
@@ -36,7 +38,7 @@ Pick the destination, first match wins:
 
 1. The folder where the repo already keeps plans, following its naming.
 2. The project's issue tracker, if its CLI or tool is available and authenticated.
-3. `docs/plans/YYYY-MM-DD-<slug>.md`, created if missing.
+3. Ask the user where to save it, offering `docs/plans/` or `plans/` at the repo root, named `YYYY-MM-DD-<slug>.md`, created if missing.
 
 Show the user the full plan and name its destination, then wait for an explicit yes. Apply any changes and show the result again. Approval covers that destination only.
 
@@ -51,44 +53,58 @@ A **gap** is something the design depends on that neither the conversation nor t
 - **A missing fact**: run the `research` skill if it is available; otherwise investigate it yourself.
 - **A missing decision**, one only the user can weigh: ask through the interactive question tool, with your recommendation first.
 
-Then resume the step you were on. A doubt that would leave the design unchanged is an assumption: record it in the plan and keep going.
+Then resume the step you were on. A doubt that would leave the design unchanged is an assumption: record it in Non-Goals and keep going.
 
 <plan-template>
 
-# <Feature>
+# Plan: <Feature>
 
-## Goal
+**Status:** Draft | In Review | Approved | Implemented
+**Created:** <date>
 
-The idea in two or three sentences, and what is true once it is built.
+## Summary
 
-## Context
+The idea in one paragraph, and what is true once it is built.
+
+## Motivation
+
+Why this is needed.
+
+## Goals
+
+- What this achieves.
+
+## Non-Goals
+
+- What is deliberately left out.
+- What was taken as true without confirmation, marked as an assumption.
+
+## Technical Design
 
 What exists today, as `path:line` references, and the constraints that shape
 the design. Link any research file beside the conclusion taken from it.
-
-## Implementation Decisions
 
 ### <The decision, as a short statement>
 
 - **Decision:** what will be done, naming the modules and contracts involved.
 - **Why:** the reason, with its evidence.
-- **Rejected:** the real alternative and what ruled it out.
 - **Touches:** the paths affected.
 
-## Implementation Phases
+## Implementation Approach
 
-The design's phases in order. For each: what it makes possible, which earlier
-phases it needs and why, and which phases can run in parallel with it.
+The steps in order. For each: the key files, and what works once it is done.
+Note "needs <step>" or "parallel with <step>" only where it changes something.
 
-## Testing Decisions
+## Testing
 
-The behaviours that prove it works, including the failures most likely to hurt
-a user. For each, the highest existing seam where it can be tested, and a
-similar test in the repo to follow.
+List only behaviors whose failure would hurt a user. For each: the highest
+existing seam that exposes it through the public interface, what that seam
+misses, and a similar test in the repo to follow. The implementation picks each
+test's level. Omit this section when nothing needs verifying.
 
-## Out of Scope & Assumptions
+## Alternatives Considered
 
-What is deliberately left out, and what was taken as true without confirmation.
+The real alternatives to the decisions above and what ruled each one out.
 
 </plan-template>
 
