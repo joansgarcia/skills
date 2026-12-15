@@ -39,13 +39,13 @@ If an installed skill covers the language or framework of the diff, name it and 
 
 **4. Review**
 
-Spawn one subagent per axis, in parallel, each with a fresh context. Each brief carries both diff commands, the commit list, the scope set, the `<reviewer-rules>` and its axis:
+Running this skill, on its own or from another skill, is the user's explicit request to spawn these subagents. Spawn one subagent per axis, in parallel, each with a fresh context. Each brief carries both diff commands, the commit list, the scope set, the `<reviewer-rules>` and its axis:
 
 - **Standards**: the standards sources and the `<smells>` pasted in full. Report every breach of a documented standard, citing source and rule, and every smell, naming it.
 - **Spec**: the spec. Report requirements missing or partial, behaviour nobody asked for, and requirements implemented wrongly. Quote the spec line for each.
 - **Bugs**: edge cases (empty, null, overflow), off-by-one, race conditions, error handling and propagation, type safety, tests that miss real behaviour. Include security and performance faults (injection, authorization, exposed secrets, N+1 queries, unbounded loops, resource leaks) only when a changed line introduces or exposes them.
 
-Done when every axis has reported.
+Done when three subagent reports (Standards, Spec, Bugs) are in hand; a review you wrote yourself is not one of them.
 
 **5. Report**
 
