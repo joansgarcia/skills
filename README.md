@@ -1,4 +1,4 @@
-# Joan's AI Agent Skills
+# Personal Agent Skills
 
 A collection of custom skills for AI agents, designed to improve workflows, architecture planning, and task execution.
 
