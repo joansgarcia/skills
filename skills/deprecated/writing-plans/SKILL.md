@@ -40,7 +40,7 @@ Pick the destination, first match wins:
 2. The project's issue tracker, if its CLI or tool is available and authenticated.
 3. Ask the user where to save it, offering `docs/plans/` or `plans/` at the repo root, named `YYYY-MM-DD-<slug>.md`, created if missing.
 
-Show the user the full plan and name its destination, then wait for an explicit yes. Apply any changes and show the result again. Approval covers that destination only.
+Show the user the assumptions first, then the full plan, and name its destination, then wait for an explicit yes. Apply any changes and show the result again. Approval covers that destination only.
 
 **4. Save or publish**
 
@@ -48,12 +48,13 @@ Write the file or create a single issue holding the whole plan. Reply with its p
 
 ## When you hit a gap
 
-A **gap** is something the design depends on that neither the conversation nor the code settles, or where the two contradict each other. Most plans have none: continue straight through. When one appears, at any step, pause there and close it:
+The interview is over; this skill writes down its result. A **gap** is something the design depends on that the conversation and the code leave unsettled, or where they contradict each other. Most plans have none: continue straight through. When one appears, at any step, pause there and close it:
 
-- **A missing fact**: run the `research` skill if it is available; otherwise investigate it yourself.
-- **A missing decision**, one only the user can weigh: ask through the interactive question tool, with your recommendation first.
+- **A missing fact**: look in the code, then run the `research` skill if it is available.
+- **A missing decision**, a contradiction or a choice expensive to reverse: ask one question through the interactive question tool, with your recommendation first.
+- **Several missing decisions**: stop, list them and recommend a `grilling` session before drafting.
 
-Then resume the step you were on. A doubt that would leave the design unchanged is an assumption: record it in Non-Goals and keep going.
+Then resume the step you were on. Any other doubt is an assumption: record it in Non-Goals and keep going.
 
 <plan-template>
 
