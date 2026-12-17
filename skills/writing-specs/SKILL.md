@@ -28,11 +28,11 @@ Propose test points: existing, closest to the user, ideally one. Wait for an ans
 
 **3. Draft**
 
-Fill the template in the user's language, headings too. Drop empty sections. Check:
+Keep the template's section headings in English. Write everything else in the language the user speaks with you, bold labels included (**When**, **then**, **Why**). Drop empty sections. Check:
 
 - Every agreement appears.
 - Each scenario passes or fails.
-- Each journey can be tested alone, or names the one it needs.
+- Each use case can be tested alone, or names the one it needs.
 - Each thing has one name.
 
 **4. Get approval**
@@ -59,11 +59,11 @@ What fails or is missing for the user today.
 
 What the user can do once it is built.
 
-## Behaviour
+## Use Cases
 
-One journey per user goal, most important first. Variations are extra scenarios.
+A few broad use cases, one per user goal, numbered from most to least important. Variations are extra scenarios.
 
-### P1: <Journey>
+### 1. <Use case>
 
 Who does what, and why.
 
