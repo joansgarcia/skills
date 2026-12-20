@@ -2,7 +2,7 @@
 name: implement
 description: "Implement a ticket, spec, plan or described task in code, test-first and reviewed."
 disable-model-invocation: true
-argument-hint: "[ticket | spec | plan | task] [--with <name,...>] [--commit] [--pr]"
+argument-hint: "[ticket | spec] [--with <name,...>]"
 metadata:
   author: Joan Sebastian Castro Garcia
   version: "2026.12.12"
@@ -22,10 +22,7 @@ Natural language is also valid.
 
 - **The work**: a ticket, spec or plan (number, URL or path), or the task described in words.
 - `--with <name,...>`: skills, commands or rules to follow throughout. Find each by name; ask about any you cannot find.
-- `--commit`: commit the work.
-- `--pr`: commit the work and open a PR.
-
-With neither `--commit` nor `--pr`, leave the changes uncommitted.
+Never commit or open a PR. Leave the changes uncommitted: the user reviews the code first and decides what happens next.
 
 ## Process
 
@@ -61,7 +58,6 @@ Take each phase or ticket in dependency order, without pausing between them:
 - Run the `tdd` skill at the agreed seams. If it is missing, write one failing test, then only enough code to pass it, and repeat.
 - Write a test only if it catches a bug that types, linting and other tests would miss. Test behavior through the public interface at the agreed seam: integration by default, unit only for logic complex enough to stand alone. A test that a behavior-preserving refactor would break is implementation-coupled; don't write it, and don't force hard-to-reach lines for coverage. A step with no behavior to prove needs no test.
 - Run typechecking and the affected tests regularly. If a validation fails, fix it before moving on.
-- With `--commit` or `--pr`, commit once it is green, staging only the files that are part of it.
 
 When the plan is wrong, rule on the smallest change that satisfies the spec, note what changed and why, and keep going. Stop and ask only for an irreversible or destructive operation, a security-sensitive action, or a plan so broken that every path forward is a guess.
 
@@ -73,17 +69,11 @@ Done when every acceptance criterion is met and the full test suite, run once at
 
 Run the `code-review` skill, passing the commit you started from as the base and the work as the spec. If it is missing, one fresh subagent reviews that diff against the spec and the project's standards.
 
-Show the findings and wait for the user to choose. Fix those, run the full suite again and, with `--commit` or `--pr`, commit the fixes on top.
+Show the findings and wait for the user to choose. Fix those and run the full suite again.
 
-**6. Open the PR**
+**6. Report**
 
-Only with `--pr`. Read the repo's contribution rules first: if they bar PRs from agents, hand the user the title and body instead.
-
-Otherwise run the `pr` skill or command. If there is none, use the repo's PR template and the provider's CLI, and link the ticket.
-
-**7. Report**
-
-Fill the `<report-template>` in the user's language. Drop empty lines, and say which skill was missing, if any.
+Fill the `<report-template>` in the user's language. Drop empty lines, and say which skill was missing, if any. Then stop and wait: the user reviews the code and says what comes next.
 
 <report-template>
 
@@ -91,10 +81,10 @@ Fill the `<report-template>` in the user's language. Drop empty lines, and say w
 
 <What the user can do now, in one or two sentences.>
 
-- **Branch:** <name> · <n commits | uncommitted> · <PR URL>
+- **Branch:** <name> · uncommitted
 - **Tests:** <result of the full suite>
 - **Review:** <what it found, what was fixed, what was left>
 - **Decided on the way:** <what changed from the plan → why>
-- **Pending:** <what needs the user>
+- **Pending:** Review the code · <anything else that needs the user>
 
 </report-template>
