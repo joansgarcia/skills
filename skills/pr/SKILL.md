@@ -2,6 +2,7 @@
 name: pr
 description: "Use when opening a pull request."
 argument-hint: "[base-branch] [--draft] [--ticket <id>] (default: main)"
+disable-model-invocation: true
 metadata:
   author: Joan Sebastian Castro Garcia
   version: "2026.12.12"
@@ -40,7 +41,7 @@ git log origin/<base>..HEAD --oneline
 | Check | Condition | Action if Failed |
 |---|---|---|
 | Not on base branch | Current branch ≠ base | Stop: "Switch to a feature branch first." |
-| Clean working directory | No uncommitted changes | Stop: "You have uncommitted changes. Commit or stash first, or tell me to run the `commit` skill." Run `commit` only after the user confirms. |
+| Clean working directory | No uncommitted changes | Stop: "You have uncommitted changes. Commit or stash first." |
 | Has commits ahead | `git log origin/<base>..HEAD` not empty | Stop: "No commits ahead of `<base>`. Nothing to PR." |
 | No existing PR | Provider CLI finds no open PR for this branch | Stop: "PR already exists: <url>." |
 

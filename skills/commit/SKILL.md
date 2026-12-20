@@ -2,6 +2,7 @@
 name: commit
 description: "Use when committing changes or drafting commit messages."
 argument-hint: "[what to commit] [--push] [--branch [name]] [--amend] [--dry-run]"
+disable-model-invocation: true
 metadata:
   author: Joan Sebastian Castro Garcia
   version: "2026.12.12"
