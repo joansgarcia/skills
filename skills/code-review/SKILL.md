@@ -11,11 +11,11 @@ metadata:
     - https://github.com/anthropics/knowledge-work-plugins/blob/main/engineering/skills/code-review/SKILL.md (Anthropic)
 ---
 
-The author of a change is its most lenient reader. Fresh reviewers judge the diff on three **axes**, and the user gets one short list to act on.
+The author of a change is its most lenient reader. Fresh reviewers judge the diff on three **axes**, and the user gets one list grouped by axis, most important first.
 
-- **Standards**: does the code follow how this project writes code?
+- **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does it do what was asked?
-- **Bugs**: does it break?
+- **Bugs**: does the production code break?
 
 ## Process
 
@@ -41,23 +41,23 @@ If an installed skill covers the language or framework of the diff, name it and 
 
 Running this skill, on its own or from another skill, is the user's explicit request to spawn these subagents. Spawn one subagent per axis, in parallel, each with a fresh context. Each brief carries both diff commands, the commit list, the scope set, the `<reviewer-rules>` and its axis:
 
-- **Standards**: the standards sources and the `<smells>` pasted in full. Report every breach of a documented standard, citing source and rule, and every smell, naming it.
-- **Spec**: the spec. Report requirements missing or partial, behaviour nobody asked for, and requirements implemented wrongly. Quote the spec line for each.
-- **Bugs**: edge cases (empty, null, overflow), off-by-one, race conditions, error handling and propagation, type safety, tests that miss real behaviour. Include security and performance faults (injection, authorization, exposed secrets, N+1 queries, unbounded loops, resource leaks) only when a changed line introduces or exposes them.
+- **Standards**: the standards sources and the `<smells>` pasted in full. Report every documented-standard breach, citing source and rule, and every smell, by name. Prioritise structural weaknesses that make later changes costlier. Merge cosmetic issues of one kind into one entry; omit those that don't hurt readability.
+- **Spec**: the spec. Report requirements missing, partial or wrong, and behaviour nobody asked for, quoting the spec line. Bugs and conventions go to their own axes.
+- **Bugs**: defects that can reach end users or compromise reliability or data: edge cases (empty, null, overflow), off-by-one, races, error handling, type safety. Add security and performance faults (injection, broken authorization, exposed secrets, N+1, unbounded loops, leaks) only when a changed line introduces or exposes them.
 
-Done when three subagent reports (Standards, Spec, Bugs) are in hand; a review you wrote yourself is not one of them.
+Each defect belongs to exactly one axis: a break goes to Bugs, a deviation from the spec to Spec, a convention to Standards. Done when three subagent reports (Standards, Spec, Bugs) are in hand; a review you wrote yourself is not one of them.
 
 **5. Report**
 
-Merge the findings into one list ranked by severity, one entry per defect even if several axes raised it. Before ranking, move to `Preexistente` every finding whose `path` is not in the scope set. Fill the `<report-template>` in the user's language.
+Merge the findings, one entry per defect even if several axes raised it. Before ordering, move to `Preexistente` every finding whose `path` is not in the scope set. Fill the `<report-template>` in the user's language.
 
-Detail every 🔴, then 🟡 until the list holds five entries. Count the rest in one line and show them on request.
+Show every finding; never ask whether to show more. Group by axis, and inside each axis put the most severe first. Omit an axis with no findings, without a heading or a "none" line. Report only what is worth the developer's time: never pad a section, and never invent a finding to fill one. If nothing remains, say the review found nothing to fix.
 
 **6. Fix what the user picks**
 
 Wait for the user to choose, then fix only that. Push back, with code or tests as proof, on a finding that is wrong.
 
-If any fix was for a 🔴, one fresh subagent verifies those fixes and nothing else.
+If any fix was for a critical finding, one fresh subagent verifies those fixes and nothing else.
 
 <reviewer-rules>
 
@@ -67,10 +67,11 @@ If any fix was for a 🔴, one fresh subagent verifies those fixes and nothing e
 - Report only code you read, each finding with `path:line`, what is wrong, why it matters and a fix.
 - Scope: a finding must point at a line the diff adds or changes, or at a behaviour the diff changes. Code read elsewhere is context, not a finding. Follow calls outside the diff only to check how a changed line behaves.
 - Pre-existing defects go under `Preexistente`, not in the ranked list. Mark one only when the diff makes it reachable, and say how.
-- Grade by actual severity:
-  - 🔴 Critical: bugs, security issues, data loss, broken functionality. Needs a trigger reachable from the code as it stands after the change; name the call path.
-  - 🟡 Important: design problems, missing features, poor error handling, test gaps.
-  - ⚪ Minor: style, optimization, documentation polish.
+- Rank by actual severity:
+  - Critical: bugs, security issues, data loss, broken functionality. Needs a trigger reachable from the code as it stands after the change; name the call path.
+  - Important: design problems, missing features, poor error handling.
+  - Minor: style, optimization, documentation polish. Always filed under Standards.
+- Report only what matters. Return nothing for your axis rather than a marginal finding.
 - Skip anything tooling already enforces.
 - Under 400 words.
 
@@ -97,15 +98,14 @@ Fowler code smells (_Refactoring_, ch.3), as _what it is_ → _how to fix_. Each
 
 <report-template>
 
-## Review: <n> findings · Ready to merge: <Yes | With fixes | No>
+## Standards
+- `path:line`: <What is wrong and why it matters.> → <Fix in one line.>
 
-1. 🔴 [<Axis>] `path:line`
-   <What is wrong and why it matters.>
-   → <Fix in one line.>
+## Spec
+- `path:line`: <What is wrong and why it matters.> → <Fix in one line.>
 
-<n> more important and <n> minor not shown.
-
-Preexistente: <n>, not counted above.
+## Bugs
+- `path:line`: <What is wrong and why it matters.> → <Fix in one line.>
 
 Which ones should I fix?
 
