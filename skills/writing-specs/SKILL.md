@@ -7,90 +7,78 @@ metadata:
   author: Joan Sebastian Castro Garcia
   version: "2026.12.12"
   adapted_from:
-    - https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md (Matt Pocock)
-    - https://github.com/github/spec-kit/blob/main/templates/spec-template.md (GitHub Spec Kit)
-    - https://github.com/Fission-AI/OpenSpec (OpenSpec)
+    - https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md (Matt Pocock)    
 ---
 
-Whoever builds this gets two things: the code and your **specification**. Every decision you leave out, they make for you.
 
-Record what was agreed and ruled out here. Skip the interview: open points are Assumptions.
+This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
 ## Process
 
-**1. Read the code**
+1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
 
-Follow the glossary and ADRs. Check facts the design needs, with `research` if available. Done when you know what each affected behaviour does today.
+2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
-**2. Agree where to test**
+Check with the user that these seams match their expectations.
 
-Propose test points: existing, closest to the user, ideally one. Wait for an answer.
+3. Write the spec using the template below.
 
-**3. Draft**
+4. Show the full spec. Revise until the user says yes.
 
-Keep the template's section headings in English. Write everything else in the language the user speaks with you, bold labels included (**When**, **then**, **Why**). Drop empty sections. Check:
+5. Save it. On a tracker: one issue, no labels unless asked.
 
-- Every agreement appears.
-- Each scenario passes or fails.
-- Each use case can be tested alone, or names the one it needs.
-- Each thing has one name.
+<spec-template>
 
-**4. Get approval**
+## Problem Statement
 
-Show the full specification. Revise until the user says yes.
-
-**5. Ask where to save it**
-
-Check `AGENTS.md`, `CLAUDE.md`, `docs/agents/issue-tracker.md`, earlier specifications, then `git remote`. Say what you found and ask: save it there? Otherwise, ask where.
-
-**6. Save**
-
-On a tracker: one issue, no labels unless asked. If access fails, say what is missing. Reply with the URL or path.
-
-<specification-template>
-
-# <Feature>
-
-## Problem
-
-What fails or is missing for the user today.
+The problem that the user is facing, from the user's perspective.
 
 ## Solution
 
-What the user can do once it is built.
+The solution to the problem, from the user's perspective.
 
-## Use Cases
+## User Stories
 
-A few broad use cases, one per user goal, numbered from most to least important. Variations are extra scenarios.
+A LONG, numbered list of user stories. Each user story should be in the format of:
 
-### 1. <Use case>
+1. As an <actor>, I want a <feature>, so that <benefit>
 
-Who does what, and why.
+<user-story-example>
+1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
+</user-story-example>
 
-- **When** <action>, **then** <observable result>.
+This list of user stories should be extremely extensive and cover all aspects of the feature.
 
 ## Implementation Decisions
 
-Those that would force a rewrite or data migration to change: modules, data model, interfaces, dependencies, what stays untouched.
+A list of implementation decisions that were made. This can include:
 
-### <Decision in one line>
+- The modules that will be built/modified
+- The interfaces of those modules that will be modified
+- Technical clarifications from the developer
+- Architectural decisions
+- Schema changes
+- API contracts
+- Specific interactions
 
-- **Decision:** what changes, in which modules and contracts.
-- **Why:** the reason and its evidence.
-- **Rejected:** the alternative and what ruled it out.
+Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
+
+Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
 
 ## Testing Decisions
 
-Each test point, the behaviour it checks, and a test to copy.
+A list of testing decisions that were made. Include:
+
+- A description of what makes a good test (only test external behavior, not implementation details)
+- Which modules will be tested
+- Prior art for the tests (i.e. similar types of tests in the codebase)
 
 ## Out of Scope
 
-What is left out.
+A description of the things that are out of scope for this spec.
 
-## Assumptions
+## Further Notes
 
-What nobody confirmed.
+Any further notes about the feature.
 
-</specification-template>
-
-Name modules, not file paths: paths go stale. Code only for schemas, types or state machines.
+</spec-template>
