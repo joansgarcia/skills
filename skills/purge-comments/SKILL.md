@@ -7,8 +7,7 @@ metadata:
   author: Joan Sebastian Castro Garcia
   version: "2026.12.13"
   adapted_from:
-    - https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md (Lauren Tan, poteto, pstack)
-    - https://github.com/cursor/plugins/blob/main/pstack/agents/comment-sicko.md (Lauren Tan, poteto, pstack)
+    - https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md (Lauren Tan, poteto, pstack)    
 ---
 
 # Purge comments
