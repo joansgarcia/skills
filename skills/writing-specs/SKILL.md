@@ -21,7 +21,7 @@ This skill takes the current conversation context and codebase understanding and
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below.
+3. Write the spec using the template below. Write the body in the language of the conversation with the user. Keep the section titles exactly as in the template; never translate.
 
 4. Show the full spec. Revise until the user says yes.
 
