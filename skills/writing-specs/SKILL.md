@@ -23,9 +23,7 @@ Check with the user that these seams match their expectations.
 
 3. Write the spec using the template below. Write the body in the language of the conversation with the user. Keep the section titles exactly as in the template; never translate them. Everything under a title is body, including any fixed phrasing or format the template gives: write all of it in the language the user is speaking in the conversation, whatever it is.
 
-4. Show the full spec. Revise until the user says yes.
-
-5. Save it. On a tracker: one issue, no labels unless asked.
+4. Publish it directly on a tracker: one issue, no labels unless asked.
 
 <spec-template>
 
