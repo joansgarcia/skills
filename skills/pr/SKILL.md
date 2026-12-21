@@ -124,20 +124,16 @@ If rebase conflicts occur, stop and inform the user.
 ### Body
 
 - **With template**: fill every section from the commit/file analysis; write "N/A" where nothing applies.
-- **Without template**: use this one, replacing only the `<...>` placeholders. Repeat a bullet as needed, keep related changes together, and check only testing actually done:
+- **Without template**: use this one, replacing only the `<...>` placeholders. Keep it short; no extra sections.
 
 ```markdown
-## Summary
-<1-3 sentences: what this PR does and why>
+**What**
+<1-2 sentences: what changes>
 
-## Changes
-- **<bug | new | breaking | docs | perf | refactor>**: <what was added, modified, or removed>
+**Why**
+<motivation or problem it solves>
 
-## Testing
-- [ ] <testing performed>
-- [ ] <new tests added, or "None">
-
-## Related Tickets
+**Related tickets**
 <ticket reference, or "None">
 ```
 
@@ -194,4 +190,4 @@ Next steps:
 - **Force push needed**: ask the user first; use `git push --force-with-lease`, never `--force`.
 - **Multiple templates**: list them and ask the user to choose.
 - **Large PR (>20 files)**: warn about size; suggest splitting if logically separable.
-- **Body exceeds provider limit**: shorten Changes first; keep watermark.
+- **Body exceeds provider limit**: shorten What first; keep watermark.
