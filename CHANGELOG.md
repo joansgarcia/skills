@@ -1,6 +1,6 @@
 # skills
 
-## v1.7.0 (2026-12-14)
+## 1.7.0 (2026-12-14)
 
 ### Feat
 
@@ -19,13 +19,13 @@
 - **grilling**: correct author name
 - update release workflow to handle no release scenario
 
-## v1.6.0 (2026-12-12)
+## 1.6.0 (2026-12-12)
 
 ### Feat
 
 - add custom grilling skill (#24)
 
-## v1.5.0 (2026-12-11)
+## 1.5.0 (2026-12-11)
 
 ### Feat
 
@@ -33,7 +33,7 @@
 - add CREDITS.md for acknowledgements
 - add /pr command to create pull requests (#22)
 
-## v1.4.0 (2026-12-11)
+## 1.4.0 (2026-12-11)
 
 ### Feat
 
@@ -43,32 +43,32 @@
 
 - keep uv.lock version in sync on bump (#20)
 
-## v1.3.0 (2026-12-11)
+## 1.3.0 (2026-12-11)
 
 ### Feat
 
 - add kotlin instructions
 - add categorized resources from assets repo (#17)
 
-## v1.2.0
+## 1.2.0
 
 ### Minor Changes
 
 - [#15](https://github.com/joansgarcia/skills/pull/15) [`9a6f2c6`](https://github.com/joansgarcia/skills/commit/9a6f2c65995455caaa440d8123a75bf2dcb2d8f5) Thanks [@joansgarcia](https://github.com/joansgarcia)! - Add the `ask` skill: explains complex topics and answers technical or professional questions with an everyday analogy, no jargon, and a three-sentence summary. Invoke it with `/ask`.
 
-## v1.1.0
+## 1.1.0
 
 ### Minor Changes
 
 - [#13](https://github.com/joansebgarcia/skills/pull/13) [`1d7542f`](https://github.com/joansebgarcia/skills/commit/1d7542f21dccc358d99c9dc755aac86a9c364947) Thanks [@joansebgarcia](https://github.com/joansebgarcia)! - Deprecate the `staging` and `handshake` skills by moving them to `skills/deprecated/`.
 
-## v1.0.1
+## 1.0.1
 
 ### Patch Changes
 
 - [#11](https://github.com/joansebgarcia/skills/pull/11) [`9edae66`](https://github.com/joansebgarcia/skills/commit/9edae6616bd8c004f1da91c182ef3c34d4370853) Thanks [@joansebgarcia](https://github.com/joansebgarcia)! - `handshake` now names the generated document `YYYY-MM-DD-handshake-<feature-name>.md` and follows an existing file location convention when one is found.
 
-## v1.0.0
+## 1.0.0
 
 ### Major Changes
 
@@ -76,13 +76,13 @@
 
   The skill now writes for an executor who has not seen the conversation, self-reviews the plan before saving it (coverage, empty lines, naming consistency), and requires a `Done when` line on every stage.
 
-## v0.3.0
+## 0.3.0
 
 ### Minor Changes
 
 - [#7](https://github.com/joansebgarcia/skills/pull/7) [`85ec0a1`](https://github.com/joansebgarcia/skills/commit/85ec0a1c3bdc992390109e042fbadfcc41a9ce32) Thanks [@joansebgarcia](https://github.com/joansebgarcia)! - Add the `handshake` skill: generates a protocol-agnostic integration report or handoff spec for a third party, focused on the usage contract, behavior, and operational risks of a new implementation.
 
-## v0.2.0
+## 0.2.0
 
 ### Minor Changes
 

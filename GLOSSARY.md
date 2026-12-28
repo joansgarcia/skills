@@ -8,4 +8,4 @@
 
 **Release**: A published version of the collection, identified by its `X.Y.Z` version number.
 
-**Bump**: The type of version increment (major, minor, or patch) resulting from a change to the collection. It is derived from Conventional Commits by Commitizen: `fix:` → patch, `feat:` → minor, `feat!:` or a `BREAKING CHANGE:` footer → major. Removing or renaming a skill, or changing its trigger so it no longer fires where it used to, is a major change.
+**Bump**: The type of version increment (major, minor, or patch) resulting from a change to the collection. Each change declares it in a changeset; the rules are defined in [`.changeset/README.md`](./.changeset/README.md).

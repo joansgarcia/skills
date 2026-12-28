@@ -4,19 +4,35 @@ on:
   push:
     branches:
       - main
-  workflow_dispatch:
 
 permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
 
-env:
-  RELEASE_BRANCH: release/next
-
 jobs:
-  release:
-    if: github.ref == 'refs/heads/main'
+  select-mode:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.select-mode.outputs.mode }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - id: select-mode
+        uses: changesets/action/select-mode@v2
+
+  version:
+    if: needs.select-mode.outputs.mode == 'version'
+    needs: select-mode
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -24,69 +40,31 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
-          fetch-tags: true
-      - uses: astral-sh/setup-uv@v10.4.2
-      - run: uv sync --locked
-      - name: Configure git author
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - id: mode
-        name: Select mode
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - name: Open or update the "Version Packages" PR
+        uses: changesets/action/version@v2
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          tag="$(uv run cz version -p --tag)"
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          if ! git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
-            echo "mode=publish" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          open_prs="$(gh pr list --head "$RELEASE_BRANCH" --base main --state open --json number -q length)"
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ "$open_prs" -gt 0 ]; then
-            echo "mode=pr" >> "$GITHUB_OUTPUT"
-          else
-            echo "mode=none" >> "$GITHUB_OUTPUT"
-            echo "No release requested."
-          fi
+          GITHUB_TOKEN: ${{ github.token }} # used by @changesets/changelog-github
 
-      - name: Create tag and GitHub Release
-        if: steps.mode.outputs.mode == 'publish'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.mode.outputs.tag }}
-        run: |
-          # Notas = la sección "## <tag>" de CHANGELOG.md, sin el encabezado.
-          awk -v tag="$TAG" '
-            $0 ~ "^## " tag "( |$)" { found = 1; next }
-            found && /^## / { exit }
-            found { print }
-          ' CHANGELOG.md > .release-notes.md
-          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --notes-file .release-notes.md
-
-      - name: Open or update the release PR
-        if: steps.mode.outputs.mode == 'pr'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          old_version="$(uv run cz version -p)"
-          # Código 21 = no hay commits que justifiquen un bump; no es un error.
-          uv run cz --no-raise 21 bump --files-only --yes
-          if git diff --quiet; then
-            echo "No bump-eligible commits since v${old_version}."
-            exit 0
-          fi
-          new_version="$(uv run cz version -p)"
-          title="bump: version ${old_version} → ${new_version}"
-
-          git switch -C "$RELEASE_BRANCH"
-          git commit -am "$title"
-          git push --force origin "$RELEASE_BRANCH"
-
-          body="Merging this PR creates the \`v${new_version}\` tag and its GitHub Release."
-          if [ "$(gh pr view "$RELEASE_BRANCH" --json state -q .state 2>/dev/null)" = "OPEN" ]; then
-            gh pr edit "$RELEASE_BRANCH" --title "$title" --body "$body"
-          else
-            gh pr create --base main --head "$RELEASE_BRANCH" --title "$title" --body "$body"
-          fi
+  publish:
+    if: needs.select-mode.outputs.mode == 'publish'
+    needs: select-mode
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - name: Create vX.Y.Z tag and GitHub Release (no npm)
+        uses: changesets/action/publish@v2
