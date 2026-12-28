@@ -1,5 +1,11 @@
 # skills
 
+## 1.8.0
+
+### Minor Changes
+
+- [#37](https://github.com/joansgarcia/skills/pull/37) [`c922b73`](https://github.com/joansgarcia/skills/commit/c922b737b8f6192c3c60686dc8e3b452723e7b89) Thanks [@joansgarcia](https://github.com/joansgarcia)! - Move skills to a flat `skills/` directory and deprecate `ask`, `research` and `writing-plans`, which now live in `deprecated/`. Allow agents to invoke `commit` and `pr`, and refine the instructions of `code-review`, `implement`, `pr` and `writing-specs`.
+
 ## 1.7.0 (2026-12-14)
 
 ### Feat
