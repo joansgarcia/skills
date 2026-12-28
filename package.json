@@ -16,6 +16,9 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "changeset publish",
+    "resources": "node scripts/resources-tool.ts",
+    "list-skills": "node scripts/list-skills.ts",
+    "typecheck": "tsc",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check"
   },
