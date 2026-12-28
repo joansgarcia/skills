@@ -1,0 +1,33 @@
+{
+  "name": "skills",
+  "version": "1.7.0",
+  "private": true,
+  "description": "My Agents Skills. Straight from my .agents directory.",
+  "homepage": "https://github.com/joansgarcia/skills#readme",
+  "bugs": {
+    "url": "https://github.com/joansgarcia/skills/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joansgarcia/skills.git"
+  },
+  "type": "module",
+  "scripts": {
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "changeset publish",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
+    "@types/node": "^24.19.5",
+    "oxfmt": "^0.84.0",
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.2.2"
+}
