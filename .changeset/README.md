@@ -16,4 +16,4 @@ La colección se versiona como un todo (ver [GLOSSARY.md](../GLOSSARY.md)).
 
 ## Cómo se publica
 
-Al llegar changesets a `main`, el workflow `Release` abre o actualiza la PR "Version Packages". Al fusionarla, crea el tag `vX.Y.Z` y su GitHub Release. No se publica nada en npm.
+Al llegar changesets a `main`, el workflow `Release` abre o actualiza la PR `chore(release): version packages`. Al fusionarla, crea el tag `vX.Y.Z` y su GitHub Release. No se publica nada en npm.
