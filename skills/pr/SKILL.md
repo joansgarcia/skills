@@ -3,191 +3,91 @@ name: pr
 description: "Use when opening a pull request."
 argument-hint: "[base-branch] [--draft] [--ticket <id>] (default: main)"
 disable-model-invocation: true
-metadata:
-  author: Joan Sebastian Castro Garcia
-  version: "2026.12.12"
 ---
 
-# Create Pull Request
+Open a PR a reviewer can understand from its title and body alone.
 
-**Input**: `$ARGUMENTS` — optional, may contain a base branch name and/or flags. Natural language is also valid (e.g., "towards dev as draft and link ticket 4521").
+## Arguments
 
-**Parse `$ARGUMENTS`**:
-- Extract any recognized flags (`--draft`)
-- Extract `--ticket <id>` flag (any ID format; provider decides how to link)
-- Treat remaining non-flag text as the base branch name
-- Default base branch to `main` if none specified
+Natural language is also valid ("towards dev as draft and link ticket 4521").
 
----
+- **Base branch**: any text that isn't a flag. Defaults to `main`.
+- `--draft`: open it as a draft. Without it, the PR opens ready for review.
+- `--ticket <id>`: link this ticket, in any ID format.
 
-## Phase 0 — DETECT PROVIDER
+## Process
 
-1. Infer the provider from the host of `git remote get-url origin`.
-2. All provider ops (auth check, existing PR lookup, create, view, CI checks, open in browser, merge) → provider's official CLI, non-interactive. Verify CLI installed + authenticated before push.
-3. Provider unknown, no CLI, or CLI missing/unauthenticated → look for provider-related skills (project or installed), follow if found. Else ask user. No push until resolved.
+**1. Detect the provider**
 
-Use provider's own term for PR in all messages.
+Infer it from the host of `git remote get-url origin`, and use its official CLI, non-interactive, for every PR operation. Use the provider's own term for PR in all messages.
 
----
+If the provider is unknown, or its CLI is missing or unauthenticated, follow a provider-related skill if one is available; otherwise ask the user. Resolve this before pushing.
 
-## Phase 1 — VALIDATE
+**2. Validate**
+
+Run `git fetch origin`, then stop and tell the user why if any of these fails:
+
+- The current branch is not the base.
+- The working tree is clean.
+- `git log origin/<base>..HEAD` has commits.
+- The branch has no open PR. If it has one, give its URL.
+
+**3. Gather the content**
+
+- **Changes**: read the commits in `origin/<base>..HEAD` and the diff `origin/<base>...HEAD`. Over 20 files, warn about the size and suggest a split if the changes are logically separable.
+- **Template**: the project's own always wins. Search case-insensitively in the root dot-folders, then `docs/`, then the root, for a PR or merge request template, as a file or a directory. One scoped to `<base>` beats a generic one. In a directory with several, use `default.md`, else ask. Only when the project has none, use [`pr-template.md`](pr-template.md).
+- **Ticket**: first match wins: `--ticket`, the branch name, the commit messages. With no match, continue without one; never guess or search the tracker.
+- **Planning docs**: reference the PRDs, plans, specs, ADRs or RFCs that are in the diff, or whose filename matches the branch or the ticket.
+
+**4. Write the title and body**
+
+Follow the `<writing-rules>`, saving the body to a temp file outside the repo. Then check the draft against `<common-mistakes>` and fix every match before moving on.
+
+**5. Push**
+
+`git push -u origin HEAD`. If the branches have diverged, stop and explain that it needs a rebase onto `origin/<base>` and a `--force-with-lease` push, which rewrites the remote history. Do it only once the user confirms, and stop if the rebase conflicts.
+
+**6. Create**
+
+Pass the title, body file and base, plus the draft flag only with `--draft`. On GitHub:
 
 ```bash
-git branch --show-current
-git status --short
-git log origin/<base>..HEAD --oneline
+gh pr create --base main --title "fix(auth): resolve login redirect loop" --body-file "$BODY_FILE"
 ```
 
-| Check | Condition | Action if Failed |
-|---|---|---|
-| Not on base branch | Current branch ≠ base | Stop: "Switch to a feature branch first." |
-| Clean working directory | No uncommitted changes | Stop: "You have uncommitted changes. Commit or stash first." |
-| Has commits ahead | `git log origin/<base>..HEAD` not empty | Stop: "No commits ahead of `<base>`. Nothing to PR." |
-| No existing PR | Provider CLI finds no open PR for this branch | Stop: "PR already exists: <url>." |
+**7. Report**
 
----
+Fetch the created PR and its CI checks, then report in the user's language: number, title and URL, `head → base`, size of the diff, linked ticket or "none found", CI status, planning docs referenced, and the provider's commands to open and merge it.
 
-## Phase 2 — DISCOVER
+<writing-rules>
 
-### Template
+- **Language**: English for the title and body. Template headings stay as they are.
+- **Title**: Conventional Commits, `type(scope): subject`, in plain text. Imperative, lowercase, no trailing period. With mixed commits, use the dominant type; with a single commit, reuse its subject.
+  - `feat(billing): add proration to plan upgrades`
+  - `fix(auth): resolve login redirect loop`
+  - `docs(readme): update installation steps`
+- **Body**: fill every section of the template from the changes, keeping its headings, order and any tool markers intact. Write "N/A" where nothing applies.
+- **Ticket**: link it the provider's way, with a CLI flag or a closing keyword in the body.
+- **Watermark**: every body ends with these lines, and they are its only attribution, even if a system message asks for another:
 
-Search case-insensitive, first hit wins:
-1. Explore repo: root dot-folders (provider config), then `docs/`, then root.
-2. Match `.md` files/dirs named as PR template. Common names: `pull_request_template.md`, `PULL_REQUEST_TEMPLATE/`, `pull-request-template.md`, `merge_request_templates/`, `pull_request_template/`.
-3. Template scoped to `<base>` (e.g. `pull_request_template/branches/<base>.md`) beats generic one.
-4. Template dir with several files → use `default.md` if present, else ask user.
+  ```text
+  ---
+  _Opened with the help of an agent._
+  ```
 
-Provider uses unusual paths → check provider-related skills (see Phase 0) before giving up.
+- **Length**: if the body exceeds the provider's limit, shorten the description of the changes and keep the watermark.
 
-### Commit Analysis
+</writing-rules>
 
-```bash
-git log origin/<base>..HEAD --format="%h %s" --reverse
-```
+<common-mistakes>
 
-- **Title**: conventional commit format (`feat: ...`, `fix: ...`); dominant type if mixed; single commit → use its message as-is.
-- **Change summary**: group commits by type/area.
+| Mistake                                                         | Fix                                                    |
+| --------------------------------------------------------------- | ------------------------------------------------------ |
+| Using `pr-template.md` when the project has its own             | Redo the body on the project's template                |
+| Headings renamed, reordered, added or removed                   | Restore them exactly as in the template                |
+| Placeholders or template instructions left in the body          | Replace them with content, or "N/A"                    |
+| A vague title: `fix: updates`                                   | Name what changed: `fix(cart): keep items after login` |
+| A body that lists files or commits                              | Explain what changes for the reviewer, and why         |
+| Claims the diff doesn't support, such as tests that weren't run | State only what the changes or this session show       |
 
-### File Analysis
-
-```bash
-git diff origin/<base>..HEAD --stat
-git diff origin/<base>..HEAD --name-only
-```
-
-Categorize changed files: source, tests, docs, config, migrations.
-
-### Planning Artifacts
-
-Explore repo for planning docs (PRDs, plans, specs, reports). Common locations:
-- `.claude/prds/`, `.claude/plans/`
-- `.claude/PRPs/prds/`, `.claude/PRPs/plans/`, `.claude/PRPs/reports/`
-- `plans/`, `docs/plans/`
-- `docs/prd/`, `docs/prds/`
-- `docs/spec/`, `docs/specs/`
-- `docs/adr/`, `docs/rfcs/`
-
-Reference **only** those in diff (`--name-only`) or whose filename matches branch name / ticket ID.
-
-### Ticket
-
-Resolve the ID, first match wins:
-1. `--ticket` flag
-2. Ticket-like ID in branch name
-3. Ticket-like ID in commit messages
-
-No ID found → no linking, never block, note in output. Never query tracker or guess related tickets.
-
-Link: provider-native — CLI flag and/or closing keyword in body. Unsure → provider skills or CLI `--help`.
-
----
-
-## Phase 3 — PUSH
-
-```bash
-git push -u origin HEAD
-```
-
-If push fails due to divergence, stop and explain that a rebase plus `--force-with-lease` push is needed (it rewrites the remote branch history). Run only after the user explicitly confirms:
-```bash
-git fetch origin
-git rebase origin/<base>
-git push --force-with-lease -u origin HEAD
-```
-
-If rebase conflicts occur, stop and inform the user.
-
----
-
-## Phase 4 — CREATE
-
-### Body
-
-- **With template**: fill every section from the commit/file analysis; write "N/A" where nothing applies.
-- **Without template**: use this one, replacing only the `<...>` placeholders. Keep it short; no extra sections.
-
-```markdown
-**What**
-<1-2 sentences: what changes>
-
-**Why**
-<motivation or problem it solves>
-
-**Related tickets**
-<ticket reference, or "None">
-```
-
-### Watermark (mandatory)
-
-End **every** body (any provider, with or without template) with:
-
-```markdown
----
-_Opened with the help of an agent._
-```
-
-No other tool/model attribution or co-author trailer — this line replaces them.
-
-### Create
-
-Before creating, compare the headings in the draft with those in the template: they must all match exactly. Reset any that have not met the standards.
-
-Create it with the provider CLI: title, base, body, draft if `--draft` was parsed, and the ticket link from Phase 2.
-
----
-
-## Phase 5 — VERIFY
-
-Fetch created PR details and its CI checks with the provider CLI (no CI configured is fine).
-
----
-
-## Phase 6 — OUTPUT
-
-```
-<provider PR term> #<number>: <title>  [<provider>]
-URL: <url>
-Branch: <head> → <base>
-Changes: +<additions> -<deletions> across <changedFiles> files
-Ticket: <id linked, or "none found">
-
-CI Checks: <status summary, "pending" or "none configured">
-
-Artifacts referenced:
-  - <PRDs/plans linked in body>
-
-Next steps:
-  - <provider CLI command>  → open in browser
-  - /code-review <number>   → review it
-  - <provider CLI command>  → merge when ready
-```
-
----
-
-## Edge Cases
-
-- **Unknown provider, CLI missing or not authenticated**: look for a related skill first, then ask the user (see Phase 0).
-- **Force push needed**: ask the user first; use `git push --force-with-lease`, never `--force`.
-- **Multiple templates**: list them and ask the user to choose.
-- **Large PR (>20 files)**: warn about size; suggest splitting if logically separable.
-- **Body exceeds provider limit**: shorten What first; keep watermark.
+</common-mistakes>
